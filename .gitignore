@@ -1,0 +1,17 @@
+node_modules
+.next
+*.log
+dev.log
+server.log
+.zscripts
+.z-ai-config
+.claude
+skills
+tool-results
+ref_doc.json
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.env*
+.vercel
+download

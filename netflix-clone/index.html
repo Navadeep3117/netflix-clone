@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="netflix-nav" id="navbar">
+    <span class="netflix-nav__logo">NETFLIX</span>
+    <ul class="netflix-nav__links">
+      <li><a class="netflix-nav__link active" href="#">Home</a></li>
+      <li><a class="netflix-nav__link" href="#">TV Shows</a></li>
+      <li><a class="netflix-nav__link" href="#">Movies</a></li>
+      <li><a class="netflix-nav__link" href="#">New &amp; Popular</a></li>
+      <li><a class="netflix-nav__link" href="#">My List</a></li>
+      <li><a class="netflix-nav__link" href="#">Browse by Languages</a></li>
+    </ul>
+    <div class="netflix-nav__right">
+      <div class="netflix-nav__search" id="searchBox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" placeholder="Titles, people, genres" id="searchInput" />
+      </div>
+      <span class="netflix-nav__icon" id="notifBell">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </span>
+      <div class="netflix-nav__profile" id="profileMenu">
+        <div class="netflix-nav__avatar">N</div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+        <div class="netflix-nav__dropdown" id="profileDropdown">
+          <a class="netflix-nav__dropdown-item">Navadeep</a>
+          <a class="netflix-nav__dropdown-item">Manage Profiles</a>
+          <a class="netflix-nav__dropdown-item">Transfer Profile</a>
+          <a class="netflix-nav__dropdown-item">Account</a>
+          <a class="netflix-nav__dropdown-item">Help Center</a>
+          <a class="netflix-nav__dropdown-item">Sign out of Netflix</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== BILLBOARD / HERO ===== -->
+  <section class="netflix-billboard">
+    <div class="netflix-billboard__bg" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1920&h=1080&fit=crop');"></div>
+    <div class="netflix-billboard__content">
+      <h1 class="netflix-billboard__title">Stranger Things</h1>
+      <p class="netflix-billboard__description">
+        When a young boy vanishes, a small town uncovers a mystery involving secret experiments, 
+        terrifying supernatural forces and one strange little girl. A love letter to the supernatural 
+        classics of the 80s.
+      </p>
+      <div class="netflix-billboard__buttons">
+        <button class="netflix-btn netflix-btn--play" onclick="showToast('Now Playing: Stranger Things')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+          Play
+        </button>
+        <button class="netflix-btn netflix-btn--info" onclick="showToast('More Info: Stranger Things')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          More Info
+        </button>
+      </div>
+    </div>
+    <div class="netflix-billboard__maturity">
+      <div class="netflix-maturity">
+        <span class="netflix-maturity__rating">TV-14</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ROWS ===== -->
+  <div class="netflix-rows-container" id="rowsContainer">
+    <!-- Rows are injected by JavaScript -->
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="netflix-footer">
+    <div class="netflix-footer__social">
+      <span class="netflix-footer__social-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </span>
+      <span class="netflix-footer__social-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </span>
+      <span class="netflix-footer__social-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </span>
+      <span class="netflix-footer__social-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </span>
+    </div>
+    <div class="netflix-footer__links">
+      <a class="netflix-footer__link">Audio Description</a>
+      <a class="netflix-footer__link">Help Center</a>
+      <a class="netflix-footer__link">Gift Cards</a>
+      <a class="netflix-footer__link">Media Center</a>
+      <a class="netflix-footer__link">Investor Relations</a>
+      <a class="netflix-footer__link">Jobs</a>
+      <a class="netflix-footer__link">Terms of Use</a>
+      <a class="netflix-footer__link">Privacy</a>
+      <a class="netflix-footer__link">Legal Notices</a>
+      <a class="netflix-footer__link">Cookie Preferences</a>
+      <a class="netflix-footer__link">Corporate Information</a>
+      <a class="netflix-footer__link">Contact Us</a>
+      <a class="netflix-footer__link">Account</a>
+      <a class="netflix-footer__link">Ways to Watch</a>
+      <a class="netflix-footer__link">Only on Netflix</a>
+      <a class="netflix-footer__link">Speed Test</a>
+      <a class="netflix-footer__link">FAQ</a>
+      <a class="netflix-footer__link">Redeem Gift Cards</a>
+      <a class="netflix-footer__link">Ad Choices</a>
+      <a class="netflix-footer__link">Service Code</a>
+    </div>
+    <span class="netflix-footer__service-code">Service Code</span>
+    <p class="netflix-footer__copy">&copy; 2026 Netflix Clone &mdash; Built by Navadeep. This is a UI clone for educational purposes only.</p>
+  </footer>
+
+  <!-- ===== TOAST ===== -->
+  <div class="netflix-toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
